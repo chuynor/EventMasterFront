@@ -1,39 +1,26 @@
-import { View, Text, TextInput, Button, StyleSheet } from "react-native";
+import { View, Text, TextInput, Button } from "react-native";
+import { useState } from "react";
+import { useRouter } from "expo-router";
+import useAuthViewModel from "../src/viewmodels/useAuthViewModel";
 
 export default function Login() {
+  const router = useRouter();
+  const { handleLogin, error } = useAuthViewModel();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>EventMaster</Text>
+    <View>
+      <TextInput placeholder="Email" onChangeText={setEmail} />
+      <TextInput placeholder="Password" onChangeText={setPassword} />
 
-      <TextInput placeholder="Email" style={styles.input} />
-      <TextInput placeholder="Password" secureTextEntry style={styles.input} />
+      <Button
+        title="Login"
+        onPress={() => handleLogin(email, password, router)}
+      />
 
-      <Button title="Login" onPress={() => {}} />
-
-      <Text style={styles.link}>Create account</Text>
+      {error ? <Text>{error}</Text> : null}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    padding: 20,
-  },
-  title: {
-    fontSize: 28,
-    textAlign: "center",
-    marginBottom: 20,
-  },
-  input: {
-    borderWidth: 1,
-    padding: 10,
-    marginBottom: 10,
-    borderRadius: 5,
-  },
-  link: {
-    textAlign: "center",
-    marginTop: 10,
-  },
-});
